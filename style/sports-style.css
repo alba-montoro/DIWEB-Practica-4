@@ -1,0 +1,712 @@
+body {
+  /* HERO */
+  .hero {
+    position: relative;
+    width: 100%;
+    height: 75vh;
+    min-height: 600px;
+
+    /* Para ocultar el slider inactivo */
+    overflow: hidden;
+
+    .hero__slides {
+      width: 100%;
+      height: 100%;
+
+      .hero__slide {
+        /* Que ocupen la misma posición */
+        position: absolute;
+        /* Extiende la imagen por todo el contenedor */
+        inset: 0;
+
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        padding: 0 10%;
+
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+
+        opacity: 0;
+        visibility: hidden;
+
+        transform: translateX(10px);
+
+        /* Transición con cubic-bezier */
+        transition:
+          opacity 1s cubic-bezier(0.65, 0, 0.35, 1),
+          transform 1s cubic-bezier(0.65, 0, 0.35, 1),
+          visibility 1s;
+
+        .hero__content {
+          display: flex;
+          flex-direction: column;
+          justify-content: flex-start;
+          max-width: 80ch;
+
+          h3 {
+            text-transform: uppercase;
+            font-family: "Oxygen Mono";
+            font-weight: 200;
+            font-size: clamp(0.95rem, 0.85rem + 0.333vw, 1.25rem);
+            color: white;
+          }
+
+          h1 {
+            text-transform: uppercase;
+            font-family: "Staatliches";
+            color: white;
+            font-size: clamp(5rem, 4rem + 3.333vw, 8rem);
+            margin-bottom: 1rem;
+            max-width: 8ch;
+          }
+        }
+      }
+
+      .hero__slide--cave {
+        background-image: url(../Resources/sports/sports-cave.png);
+        background-position: 60% center;
+        .hero__content {
+          h1 span {
+            color: var(--cave-color);
+          }
+        }
+      }
+
+      .hero__slide--freediving {
+        background-image: url(../Resources/sports/sports-apnea.png);
+        background-position: 70% center;
+        .hero__content {
+          h1 span {
+            color: var(--apnea-color);
+          }
+        }
+      }
+    }
+
+    /* Show selected slide */
+    #slide1:checked ~ .hero__slides .hero__slide--cave {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0);
+    }
+
+    #slide2:checked ~ .hero__slides .hero__slide--freediving {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0);
+    }
+
+    .hero__indicators {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+
+      transform: translateX(-50%);
+
+      display: flex;
+      gap: 1rem;
+
+      z-index: 10;
+
+      label {
+        width: 20px;
+        height: 20px;
+        border: 1px solid white;
+        border-radius: 50%;
+
+        cursor: pointer;
+        background: transparent;
+      }
+    }
+
+    #slide1:checked ~ .hero__indicators label[for="slide1"],
+    #slide2:checked ~ .hero__indicators label[for="slide2"] {
+      background: white;
+    }
+  }
+
+  /* SPORT SECTION */
+  .sport {
+    margin-top: var(--section-space);
+
+    .main-sport {
+      width: 100%;
+      padding-inline: clamp(2rem, 0.667rem + 4.444vw, 6rem);
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      align-items: last baseline;
+
+      .text {
+        position: relative;
+        font-family: "Staatliches";
+        font-weight: 100;
+        font-size: clamp(1.5rem, 0.833rem + 2.222vw, 3.5rem);
+        color: var(--dark-blue-color);
+        padding-right: 0.25rem;
+      }
+
+      .dot {
+        width: 15px;
+        height: 15px;
+        border-radius: 50%;
+        background-color: var(--dark-blue-color);
+        bottom: 0;
+
+        transition:
+          background-color 0.3s ease,
+          transform 0.3s ease-in-out;
+      }
+    }
+
+    .main-sport:hover,
+    .main-sport:focus-visible {
+      .dot {
+        background-color: var(--cave-color);
+        transform: scale(1.15);
+      }
+
+      .dot-apnea {
+        background-color: var(--apnea-color);
+      }
+    }
+
+    .sport-content {
+      margin-top: var(--title-space);
+
+      .char {
+        margin-top: 5rem;
+        width: 100%;
+        max-width: 1200px;
+        margin-left: auto;
+        margin-right: auto;
+        margin-bottom: 0;
+
+        .char-content {
+          display: grid;
+          align-items: stretch;
+          grid-template-columns: 1fr 1fr;
+          gap: clamp(2rem, 1.333rem + 2.222vw, 4rem);
+          align-items: flex-start;
+          margin-left: clamp(2rem, 0.667rem + 4.444vw, 6rem);
+
+          .char-text {
+            justify-self: start;
+            align-self: start;
+
+            p {
+              margin-top: var(--parragraph-space);
+            }
+
+            .fears {
+              margin-top: 3rem;
+              width: 100%;
+              display: grid;
+              grid-template-columns: 1fr 1fr 1fr;
+
+              border: 3px solid var(--marine-blue-color);
+
+              h3 {
+                cursor: pointer;
+                padding: 1rem;
+                border-right: 3px solid var(--marine-blue-color);
+                text-transform: uppercase;
+                font-weight: 600;
+                font-size: clamp(0.75rem, 0.6667rem + 0.2778vw, 1rem);
+                color: var(--marine-blue-color);
+                letter-spacing: 6px;
+
+                transition:
+                  color 0.3s ease,
+                  transform 0.3s ease-in-out;
+              }
+
+              h3:last-child {
+                border-right: 0;
+              }
+
+              h3:hover,
+              h3:focus-visible {
+                color: var(--cave-color);
+                transform: translateY(2px);
+              }
+            }
+          }
+
+          .sport-img {
+            justify-self: end;
+            cursor: pointer;
+            max-width: 30rem;
+            height: 25rem;
+            overflow: hidden;
+            border-radius: 5px;
+
+            img {
+              object-fit: cover;
+              width: 100%;
+              height: 100%;
+              transition: transform 0.3s ease-in-out;
+            }
+          }
+
+          .sport-img:hover,
+          .sport-img:focus-visible {
+            img {
+              transform: scale(1.025);
+            }
+          }
+
+          @media screen and (max-width: 1200px) {
+            grid-template-columns: 1fr;
+            max-width: 750px;
+
+            .sport-img {
+              justify-self: center;
+            }
+
+            .char-text {
+              .fears {
+                width: 100%;
+                max-width: 575px;
+                justify-self: center;
+                justify-items: center;
+              }
+            }
+          }
+        }
+      }
+
+      .rd__char {
+        .char-content {
+          margin-top: 1.5rem;
+
+          .char-text {
+            order: 2;
+            justify-self: end;
+          }
+
+          .sport-img {
+            order: 1;
+            height: 17rem;
+            align-self: center;
+            justify-self: start;
+          }
+
+          @media screen and (max-width: 1200px) {
+            margin-top: 0;
+
+            .char-text {
+              order: 1;
+            }
+
+            .sport-img {
+              order: 2;
+              justify-self: center;
+            }
+          }
+        }
+      }
+    }
+
+    /* -- BANNER CAVE -- */
+    .banner {
+      position: relative;
+      padding: 3rem;
+      width: 100%;
+      height: 10rem;
+      margin-top: var(--section-space);
+
+      color: white;
+      background-color: var(--marine-blue-color);
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      .phrase {
+        font-family: "Oxygen Mono";
+        text-align: center;
+        max-width: 100ch;
+        font-size: 1.25rem;
+      }
+
+      .three-dots {
+        position: absolute;
+        display: flex;
+        flex-direction: row;
+        gap: 0.5rem;
+        top: 2.5rem;
+        left: 4rem;
+
+        & span {
+          display: block;
+          width: 25px;
+          height: 25px;
+          border-radius: 50%;
+          background-color: var(--cave-color);
+        }
+      }
+
+      .dots__apnea {
+        & span {
+          background-color: var(--apnea-color);
+        }
+      }
+    }
+
+    .banner-mini {
+      opacity: 0;
+    }
+
+    @media screen and (max-width: 1800px) {
+      padding-inline: 4rem;
+
+      .banner {
+        opacity: 0;
+        display: none;
+      }
+
+      .banner-mini {
+        opacity: 1;
+        margin-top: var(--section-space);
+        width: 100%;
+        height: 2px;
+        background-color: var(--light-cave-color);
+      }
+
+      .mini__apnea {
+        background-color: var(--light-apnea-color);
+      }
+    }
+  }
+
+  .gallery {
+    margin-top: var(--section-space);
+
+    .main-gallery {
+      width: 100%;
+      padding-inline: clamp(2rem, 0.667rem + 4.444vw, 6rem);
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      align-items: last baseline;
+
+      .text-gallery {
+        position: relative;
+        font-family: "Staatliches";
+        font-weight: 100;
+        font-size: clamp(1.5rem, 0.833rem + 2.222vw, 3.5rem);
+        color: black;
+        padding-right: 0.25rem;
+      }
+
+      .dot {
+        width: 15px;
+        height: 15px;
+        border-radius: 50%;
+        background-color: var(--dark-blue-color);
+        bottom: 0;
+        margin-right: 0.3rem;
+
+        transition:
+          background-color 0.3s ease,
+          transform 0.3s ease-in-out;
+      }
+    }
+
+    .main-gallery:hover,
+    .main-gallery:focus-visible {
+      .dot-cave {
+        background-color: var(--cave-color);
+        transform: scale(1.15);
+      }
+
+      .dot-apnea {
+        transform: scale(1.15);
+        background-color: var(--apnea-color);
+      }
+    }
+
+    .photos-container {
+      justify-items: center;
+
+      .photos {
+        width: 100%;
+        max-width: 1600px;
+        margin-top: 5rem;
+        display: grid;
+        align-items: center;
+        padding-inline: clamp(1rem, 4vw, 5rem);
+        grid-template-columns: minmax(0, 0.5fr) minmax(0, 0.75fr) minmax(
+            0,
+            0.75fr
+          );
+        gap: 1rem;
+        align-items: stretch;
+
+        grid-template-areas:
+          "serenity serenity descent"
+          "guideline guideline descent"
+          "explorer reaching reaching"
+          "explorer reaching reaching";
+
+        .serenity {
+          position: relative;
+          overflow: hidden;
+          cursor: pointer;
+          width: 100%;
+          min-height: clamp(10rem, 3.333rem + 22.222vw, 30rem);
+          background-image: url(../Resources/sports/gallery/serenity-apnea.png);
+          background-position: center center;
+          background-size: cover;
+          background-repeat: no-repeat;
+          border-radius: 5px;
+
+          grid-area: serenity;
+
+          &::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+
+            background-color: var(--light-apnea-color);
+            opacity: 0;
+
+            transition: opacity 0.3s ease;
+          }
+
+          &:hover::before,
+          &:focus-visible::before {
+            opacity: 0.55;
+          }
+
+          &:hover .photo-caption,
+          &:focus-visible .photo-caption {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        .descent {
+          position: relative;
+          overflow: hidden;
+          cursor: pointer;
+          width: 100%;
+          min-height: clamp(30rem, 26.667rem + 11.111vw, 40rem);
+          background-image: url(../Resources/sports/gallery/descend-apnea.png);
+          background-position: center center;
+          background-size: cover;
+          background-repeat: no-repeat;
+          border-radius: 5px;
+
+          grid-area: descent;
+
+          &::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+
+            background-color: var(--light-apnea-color);
+            opacity: 0;
+
+            transition: opacity 0.3s ease;
+          }
+
+          &:hover::before,
+          &:focus-visible::before {
+            opacity: 0.55;
+          }
+
+          &:hover .photo-caption,
+          &:focus-visible .photo-caption {
+            text-align: right;
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        .guideline {
+          position: relative;
+          overflow: hidden;
+          cursor: pointer;
+          min-height: clamp(10rem, 3.333rem + 22.222vw, 30rem);
+          width: 100%;
+          background-image: url(../Resources/sports/gallery/guide-caves.png);
+          background-position: center center;
+          background-size: cover;
+          background-repeat: no-repeat;
+          border-radius: 5px;
+
+          grid-area: guideline;
+
+          &::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+
+            background-color: var(--light-cave-color);
+            opacity: 0;
+
+            transition: opacity 0.3s ease;
+          }
+
+          &:hover::before,
+          &:focus-visible::before {
+            opacity: 0.55;
+          }
+
+          &:hover .photo-caption,
+          &:focus-visible .photo-caption {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        .explorer {
+          position: relative;
+          overflow: hidden;
+          cursor: pointer;
+          min-height: clamp(30rem, 26.667rem + 11.111vw, 40rem);
+          width: 100%;
+          background-image: url(../Resources/sports/gallery/explore-caves.png);
+          background-position: center center;
+          background-size: cover;
+          background-repeat: no-repeat;
+          border-radius: 5px;
+
+          grid-area: explorer;
+
+          &::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+
+            background-color: var(--light-cave-color);
+            opacity: 0;
+
+            transition: opacity 0.3s ease;
+          }
+
+          &:hover::before,
+          &:focus-visible::before {
+            opacity: 0.55;
+          }
+
+          &:hover .photo-caption,
+          &:focus-visible .photo-caption {
+            text-align: right;
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        .reaching {
+          position: relative;
+          overflow: hidden;
+          cursor: pointer;
+          min-height: clamp(10rem, 3.333rem + 22.222vw, 30rem);
+          width: 100%;
+          background-image: url(../Resources/sports/gallery/reach-apnea.png);
+          background-position: center center;
+          background-size: cover;
+          background-repeat: no-repeat;
+          border-radius: 5px;
+
+          grid-area: reaching;
+
+          &::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+
+            background-color: var(--light-apnea-color);
+            opacity: 0;
+
+            transition: opacity 0.3s ease;
+          }
+
+          &:hover::before,
+          &:focus-visible::before {
+            opacity: 0.55;
+          }
+
+          &:hover .photo-caption,
+          &:focus-visible .photo-caption {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+      }
+
+      @media screen and (max-width: 1800px) {
+        .photos-container {
+          padding-inline: 4rem;
+        }
+      }
+    }
+  }
+}
+
+/* Esta media query no funciona en nesting */
+@media screen and (max-width: 1000px) {
+  .photos-container {
+    padding-inline: 1rem;
+  }
+
+  .photos-container .photos {
+    padding-inline: 0;
+    grid-template-columns: 1fr 1fr !important;
+
+    grid-template-areas:
+      "serenity serenity"
+      "guideline guideline"
+      "explorer descent"
+      "reaching reaching" !important;
+  }
+
+  .photos-container .photos .serenity {
+    grid-area: serenity !important;
+  }
+
+  .photos-container .photos .guideline {
+    grid-area: guideline !important;
+  }
+
+  .photos-container .photos .explorer {
+    grid-area: explorer !important;
+  }
+
+  .photos-container .photos .descent {
+    grid-area: descent !important;
+  }
+
+  .photos-container .photos .reaching {
+    grid-area: reaching !important;
+  }
+}
+
+/* -- ESTILO GENERAL APLICADO A TODAS LAS FOTOS */
+.photo-caption {
+  position: absolute;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 1;
+
+  color: white;
+  text-transform: uppercase;
+  font-size: 1.5rem;
+  font-weight: 600;
+  font-family: "Oxygen Mono";
+  letter-spacing: 1px;
+
+  opacity: 0;
+  transform: translateY(10px);
+
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}

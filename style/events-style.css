@@ -1,0 +1,632 @@
+body {
+  /* HERO */
+  .hero {
+    position: relative;
+    width: 100%;
+    height: 75vh;
+    min-height: 600px;
+
+    /* Para ocultar el slider inactivo */
+    overflow: hidden;
+
+    .hero__slides {
+      width: 100%;
+      height: 100%;
+
+      .hero__slide {
+        /* Que ocupen la misma posición */
+        position: absolute;
+        /* Extiende la imagen por todo el contenedor */
+        inset: 0;
+
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        padding: 0 10%;
+
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+
+        opacity: 0;
+        visibility: hidden;
+
+        transform: translateX(10px);
+
+        /* Transición con cubic-bezier */
+        transition:
+          opacity 1s cubic-bezier(0.65, 0, 0.35, 1),
+          transform 1s cubic-bezier(0.65, 0, 0.35, 1),
+          visibility 1s;
+
+        .hero__content {
+          display: flex;
+          flex-direction: column;
+          justify-content: flex-start;
+          max-width: 80ch;
+
+          h3 {
+            text-transform: uppercase;
+            font-family: "Oxygen Mono";
+            font-weight: 200;
+            font-size: clamp(0.95rem, 0.85rem + 0.333vw, 1.25rem);
+            color: white;
+          }
+
+          h1 {
+            text-transform: uppercase;
+            font-family: "Staatliches";
+            color: white;
+            font-size: clamp(5rem, 4rem + 3.333vw, 8rem);
+            margin-bottom: 1rem;
+            max-width: 8ch;
+          }
+        }
+      }
+
+      .hero__slide--cave {
+        background-image: url(../Resources/events/events-cave.png);
+        background-position: center 80%;
+        .hero__content {
+          h1 span {
+            color: var(--cave-color);
+          }
+
+          h1 {
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+          }
+        }
+
+        @media screen and (max-width: 780px) {
+          background-position: 30% 80%;
+        }
+      }
+
+      .hero__slide--freediving {
+        background-image: url(../Resources/events/events-apnea.png);
+        background-position: center 80%;
+
+        .hero__content {
+          h1 span {
+            color: var(--apnea-color);
+          }
+
+          h1 {
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+          }
+        }
+
+        @media screen and (max-width: 780px) {
+          background-position: 60% 80%;
+        }
+      }
+    }
+
+    /* Show selected slide */
+    #slide1:checked ~ .hero__slides .hero__slide--cave {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0);
+    }
+
+    #slide2:checked ~ .hero__slides .hero__slide--freediving {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0);
+    }
+
+    .hero__indicators {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+
+      transform: translateX(-50%);
+
+      display: flex;
+      gap: 1rem;
+
+      z-index: 10;
+
+      label {
+        width: 20px;
+        height: 20px;
+        border: 1px solid white;
+        border-radius: 50%;
+
+        cursor: pointer;
+        background: transparent;
+      }
+    }
+
+    #slide1:checked ~ .hero__indicators label[for="slide1"],
+    #slide2:checked ~ .hero__indicators label[for="slide2"] {
+      background: white;
+    }
+  }
+
+  .expeditions {
+    width: 100%;
+    max-width: 1600px;
+    margin-top: var(--section-space);
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 0;
+
+    .exp-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      margin-bottom: var(--section-space);
+      align-items: last baseline;
+
+      .exp-text {
+        .exp-intro {
+          width: 100%;
+          display: flex;
+          flex-direction: column;
+
+          .main-sport {
+            margin-top: var(--title-space);
+            margin-bottom: 0;
+            width: 100%;
+            padding-inline: clamp(2rem, 0.667rem + 4.444vw, 6rem);
+            display: flex;
+            flex-direction: row;
+            flex-wrap: nowrap;
+            justify-content: flex-start;
+            align-items: last baseline;
+
+            .text {
+              position: relative;
+              font-family: "Staatliches";
+              font-weight: 100;
+              font-size: clamp(1.5rem, 1.167rem + 1.111vw, 2.5rem);
+              color: var(--dark-blue-color);
+              padding-right: 0.25rem;
+            }
+
+            .dot {
+              width: 15px;
+              height: 15px;
+              border-radius: 50%;
+              background-color: var(--dark-blue-color);
+              bottom: 0;
+
+              transition:
+                background-color 0.3s ease,
+                transform 0.3s ease-in-out;
+            }
+          }
+
+          .main-sport:hover,
+          .main-sport:focus-visible {
+            .dot {
+              background-color: var(--cave-color);
+              transform: scale(1.15);
+            }
+
+            .dot-apnea {
+              background-color: var(--apnea-color);
+            }
+          }
+
+          .subtitle {
+            width: 100%;
+            margin-top: 0;
+            padding-inline: clamp(2rem, 0.667rem + 4.444vw, 6rem);
+
+            h3 {
+              color: var(--light-grey-color);
+              letter-spacing: 1px;
+              font-weight: 400;
+            }
+
+            p {
+              margin-top: 1.5rem;
+              max-width: 50ch;
+            }
+          }
+        }
+
+        .event-container {
+          width: 100%;
+          margin-top: 2rem;
+          display: flex;
+          flex-direction: column;
+          gap: 1.5rem;
+
+          .event {
+            cursor: pointer;
+            padding: 1.5rem;
+            border: 3px solid black;
+            max-width: 40rem;
+
+            transition:
+              background-color 0.3s ease,
+              transform 0.3s ease-in-out;
+
+            .event-title {
+              text-align: center;
+              justify-items: center;
+
+              h2 {
+                font-size: 1.25rem;
+                font-weight: bolder;
+                margin-bottom: 1rem;
+              }
+
+              .middle-line {
+                width: 10rem;
+                height: 1px;
+                background-color: black;
+                margin-bottom: 1rem;
+              }
+            }
+          }
+
+          .event:hover,
+          .event:focus-visible {
+            background-color: var(--hover-beige-color);
+            transform: translateY(3px);
+          }
+
+          .event__cave {
+            border-color: var(--cave-color);
+
+            .event-title {
+              .middle-line {
+                background-color: var(--cave-color);
+              }
+            }
+          }
+
+          .event__apnea {
+            border-color: var(--apnea-color);
+
+            .event-title {
+              .middle-line {
+                background-color: var(--apnea-color);
+              }
+            }
+          }
+        }
+      }
+
+      .img-container {
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+
+        .exp-img {
+          width: 100%;
+          height: 45rem;
+          background-image: url(../Resources/events/expeditions-cave.png);
+          background-position: center center;
+          background-repeat: no-repeat;
+          background-size: cover;
+
+          transition: transform 0.3s ease-in-out;
+
+          border-radius: 5px;
+        }
+
+        .img__apnea {
+          background-image: url(../Resources/events/expeditions-apnea.png);
+        }
+
+        .exp-dots {
+          display: flex;
+          flex-direction: row;
+          justify-content: flex-start;
+          align-items: center;
+          gap: 0.75rem;
+          margin-top: 2rem;
+
+          & span {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+          }
+        }
+
+        .cave__dots {
+          & span {
+            background-color: var(--cave-color);
+          }
+        }
+
+        .apnea__dots {
+          & span {
+            background-color: var(--apnea-color);
+          }
+        }
+      }
+
+      .img-container:hover,
+      .img-container:focus-visible {
+        .exp-img {
+          transform: scale(1.005);
+        }
+      }
+
+      @media screen and (max-width: 1400px) {
+        grid-template-columns: 1fr !important;
+        gap: 2.5rem;
+
+        .exp-text {
+          .event-container {
+            align-items: center;
+
+            .event {
+              width: 100%;
+              max-width: 90ch;
+            }
+          }
+        }
+
+        .img-container {
+          justify-self: center;
+          width: 100%;
+          max-width: 50rem;
+          max-height: 40rem;
+        }
+      }
+    }
+
+    @media screen and (max-width: 1800px) {
+      padding-inline: 3rem;
+    }
+  }
+
+  .hall {
+    width: 100%;
+    max-width: 1600px;
+    margin-top: var(--section-space);
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 0;
+
+    .hall-sport {
+      margin-top: 2rem;
+
+      strong {
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 2px;
+      }
+    }
+
+    .sport__cave {
+      & span {
+        color: var(--cave-color);
+      }
+    }
+
+    .sport__apnea {
+      margin-top: 6rem;
+      & span {
+        color: var(--apnea-color);
+      }
+    }
+
+    .hall-content {
+      width: 100%;
+      margin-top: var(--title-space);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 2rem;
+
+      .person {
+        cursor: pointer;
+        position: relative;
+        width: 100%;
+        max-width: 80rem;
+        padding: 2rem;
+        display: grid;
+        grid-template-columns: 18rem 1fr;
+        column-gap: 2rem;
+        border-radius: 5px;
+
+        background-color: var(--hover-beige-color);
+
+        transition:
+          background-color 0.3s ease,
+          transform 0.3s ease-in-out,
+          color 0.3s ease;
+
+        .person-img {
+          height: 12rem;
+          max-width: 18rem;
+          border: 1px solid white;
+          border-radius: 5px;
+
+          img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 5px;
+          }
+        }
+
+        /* This person needs a diferent image position */
+        .herbert__img {
+          img {
+            object-position: center top;
+          }
+        }
+
+        .person-info {
+          width: 100%;
+          max-width: 60ch;
+          display: flex;
+          flex-flow: column nowrap;
+          justify-content: flex-start;
+          padding-top: 2rem;
+
+          p:nth-child(1) {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+          }
+
+          h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+          }
+        }
+
+        .number {
+          position: absolute;
+          top: 0;
+          right: 6rem;
+          font-family: "Oxygen Mono";
+          font-size: 13rem;
+
+          color: var(--hover-beige-color);
+          -webkit-text-stroke: 1px var(--cave-color);
+
+          transition:
+            -webkit-text-stroke 0.3s ease,
+            color 0.3s ease;
+
+          @media screen and (max-width: 1300px) {
+            right: 2rem !important;
+            top: 0;
+            font-size: 6rem;
+          }
+        }
+
+        .number__apnea {
+          -webkit-text-stroke: 1px var(--apnea-color);
+        }
+
+        @media screen and (max-width: 780px) {
+          grid-template-columns: 1fr !important;
+
+          .person-img {
+            height: 20rem;
+            max-width: 35rem;
+            width: 100%;
+            margin: 0 auto;
+
+            img {
+              object-position: center top;
+            }
+          }
+
+          .person-info {
+            max-width: 50ch;
+          }
+
+          .number {
+            top: auto;
+            font-size: 6rem;
+            bottom: 1rem;
+            right: 2rem;
+          }
+        }
+
+        @media screen and (max-width: 710px) {
+          .number {
+            display: none !important;
+          }
+        }
+      }
+
+      .person:hover,
+      .person:focus-visible {
+        color: white;
+      }
+
+      .person__cave:hover,
+      .person__cave:focus-visible {
+        background-color: var(--light-cave-color);
+        transform: translateY(-3px);
+
+        .number {
+          color: var(--cave-color);
+          -webkit-text-stroke: 1px white;
+        }
+      }
+
+      .person__apnea:hover,
+      .person__apnea:focus-visible {
+        background-color: var(--light-apnea-color);
+        transform: translateY(-3px);
+
+        .number {
+          color: var(--apnea-color);
+          -webkit-text-stroke: 1px white;
+        }
+      }
+    }
+
+    @media screen and (max-width: 1800px) {
+      padding-inline: 3rem;
+    }
+  }
+}
+
+/* ===== ESTILOS GENERALES ====== */
+
+/* -- BANNER -- */
+.banner {
+  position: relative;
+  padding: 3rem;
+  width: 100%;
+  height: 15rem;
+  margin-top: var(--section-space);
+
+  color: white;
+  background-color: var(--marine-blue-color);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  .phrase {
+    font-family: "Oxygen Mono";
+    text-align: center;
+    max-width: 100ch;
+    font-size: 1.25rem;
+  }
+
+  .three-dots {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    top: 3rem;
+    left: 9rem;
+
+    & span {
+      display: block;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background-color: var(--marine-blue-color);
+      border: 1px solid var(--apnea-color);
+    }
+  }
+}
+
+.banner-mini {
+  opacity: 0;
+}
+
+@media screen and (max-width: 1800px) {
+  .banner {
+    opacity: 0;
+    display: none;
+  }
+
+  .banner-mini {
+    opacity: 1;
+    margin-top: var(--section-space);
+    width: 100%;
+    height: 2px;
+    background-color: var(--light-grey-color);
+  }
+}

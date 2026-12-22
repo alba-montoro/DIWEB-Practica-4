@@ -1,0 +1,446 @@
+body {
+  .contact {
+    width: 100%;
+    max-width: 1200px;
+    margin-top: 8rem;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 0;
+
+    display: grid;
+    grid-template-columns: 1fr;
+    justify-content: center;
+
+    .contact-info {
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+      margin-bottom: var(--title-space);
+
+      .contact-text {
+        width: 100%;
+        display: flex;
+        flex-flow: column nowrap;
+
+        h3 {
+          text-transform: uppercase;
+          font-family: "Oxygen Mono";
+          color: var(--cave-color);
+          margin-bottom: 0.75rem;
+        }
+
+        h1 {
+          font-family: "Staatliches";
+          color: var(--marine-blue-color);
+          font-size: clamp(2.5rem, 0.714rem + 4.762vw, 5rem);
+        }
+
+        p {
+          margin-top: 1.5rem;
+          max-width: 60ch;
+        }
+      }
+
+      .contact-details {
+        cursor: pointer;
+        width: 100%;
+        display: flex;
+        flex-flow: column nowrap;
+        gap: 2rem;
+
+        .detail-item {
+          width: 100%;
+          display: flex;
+          flex-direction: row;
+          flex-wrap: nowrap;
+          gap: 1rem;
+          justify-content: flex-start;
+          align-items: flex-start;
+
+          border-radius: 5px;
+          padding: 1rem;
+
+          transition: background-color 0.3s ease;
+
+          .detail-info {
+            p:first-child {
+              margin-bottom: 0.5rem;
+            }
+          }
+        }
+
+        .detail-item:hover,
+        .detail-item:focus-visible {
+          background-color: var(--hover-beige-color);
+        }
+      }
+
+      @media screen and (max-width: 1200px) {
+        grid-template-columns: 1fr;
+
+        .contact-text {
+          margin-bottom: 2rem;
+        }
+
+        .contact-details {
+          max-width: 40rem;
+        }
+      }
+    }
+
+    .contact-img {
+      cursor: pointer;
+      width: 100%;
+      border-radius: 5px;
+
+      img {
+        height: 100%;
+        width: 100%;
+        object-fit: cover;
+        border-radius: 5px;
+
+        transition: transform 0.3s ease-in-out;
+      }
+    }
+
+    .contact-img:hover,
+    .contact-img:focus-visible {
+      img {
+        transform: scale(1.003);
+      }
+    }
+
+    @media screen and (max-width: 1600px) {
+      padding-inline: 3rem;
+    }
+  }
+
+  .faq {
+    width: 100%;
+    max-width: 1200px;
+    margin-top: 8rem;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 0;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+
+    .faq-text {
+      width: 100%;
+      display: flex;
+      flex-flow: column nowrap;
+      justify-content: flex-start;
+      align-items: flex-start;
+
+      h3 {
+        text-transform: uppercase;
+        font-family: "Oxygen Mono";
+        color: var(--cave-color);
+        margin-bottom: 0.75rem;
+      }
+
+      h1 {
+        font-family: "Staatliches";
+        color: var(--marine-blue-color);
+        font-size: clamp(2.5rem, 0.714rem + 4.762vw, 5rem);
+      }
+
+      p {
+        max-width: 50ch;
+        margin-top: 1.5rem;
+        margin-bottom: 3.5rem;
+      }
+
+      .button-contact {
+        font-weight: 600;
+        color: var(--dark-blue-color);
+        border-color: var(--dark-blue-color);
+
+        transition:
+          background-color 0.3s ease,
+          color 0.3s ease,
+          transform 0.3s ease-in-out;
+      }
+
+      .button-contact:hover,
+      .button-contact:focus-visible {
+        background-color: var(--dark-blue-color);
+        color: white;
+      }
+    }
+
+    /* ACORDEÓN */
+    .faq__list {
+      border-top: 1px solid black;
+
+      .faq-item {
+        border-bottom: 1px solid black;
+        padding: 1rem;
+
+        display: block;
+        /* para asegurarnos de que se va a animar */
+        interpolate-size: allow-keywords;
+        /* permitir el tamaño interpolado */
+
+        transition: background-color 0.3s ease;
+
+        summary {
+          font-weight: 700;
+          font-size: 1.15rem;
+          list-style: none;
+          /* quitamos el triangulito */
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 1rem;
+          /* para que cuando se quede sin espacio nunca que junten */
+          cursor: pointer;
+
+          transition: color 0.3s ease;
+
+          &::after {
+            /* da igual donde haga click va a funcionar el acordeón */
+            content: "+";
+            /* Así no tenemos que modificar el compotamiento por defecto de css sin js */
+            font-size: 1.5rem;
+            font-weight: 300;
+            transition:
+              transform 0.2s ease-in-out,
+              color 0.2s ease;
+          }
+
+          &::-webkit-details-marker {
+            display: none;
+            /* para safari */
+          }
+
+          &:hover {
+            color: var(--cave-color);
+
+            &::after {
+              color: var(--cave-color);
+            }
+          }
+        }
+
+        &[open] {
+          background-color: var(--hover-beige-color);
+        }
+
+        &[open] summary {
+          color: var(--cave-color);
+        }
+
+        &[open] summary::after {
+          /* cuando se abra el acordeón */
+          transform: rotate(45deg);
+          /* que el signo se rote */
+          color: rgba(255, 0, 0, 0.548);
+        }
+
+        p {
+          font-size: 1rem;
+          color: rgb(101, 100, 100);
+          line-height: 1.5;
+          margin-top: 1rem;
+          max-width: 90%;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+          &::details-content {
+            block-size: 0;
+            /* por eso pusimos display:block antes */
+            overflow: hidden;
+            transition:
+              block-size 0.5s ease-in-out,
+              content-visibility 0.5s ease allow-discrete;
+          }
+
+          &[open]::details-content {
+            block-size: auto;
+          }
+        }
+      }
+    }
+
+    @media screen and (max-width: 1600px) {
+      padding-inline: 3rem;
+    }
+
+    @media screen and (max-width: 900px) {
+        grid-template-columns: 1fr;
+    }
+  }
+
+  .contact-form {
+    width: 100%;
+    max-width: 1200px;
+    margin-top: var(--section-space);
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 0;
+
+    .form {
+      width: 100%;
+      background-color: var(--dirty-blue-color);
+      color: var(--beige-color);
+      padding: 2rem;
+      border-radius: 5px;
+      border: 3px solid transparent;
+
+      display: flex;
+      flex-direction: column;
+
+      transition: border .3s ease;
+
+      .form-head {
+        text-align: center;
+        margin-top: 2rem;
+        margin-bottom: 3rem;
+
+        h1 {
+          font-family: "Staatliches";
+          font-size: 3rem;
+          font-weight: 50;
+        }
+
+        p {
+          font-size: 1.25rem;
+          font-weight: 300;
+        }
+      }
+
+      .form-body {
+        width: 100%;
+        max-width: 900px;
+        display: flex;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        align-items: flex-start;
+        align-self: center;
+
+        .names {
+          width: 100%;
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 1.5rem;
+
+          .item {
+            width: 100%;
+            flex: 1/-1;
+            display: flex;
+            flex-flow: column nowrap;
+
+            label {
+              font-weight: 600;
+              margin-bottom: 0.5rem;
+            }
+
+            input {
+              border: 1px solid var(--beige-color);
+              background-color: transparent;
+              height: 40px;
+              margin-bottom: 1.5rem;
+              border-radius: 5px;
+
+              transition: background-color 0.3s ease;
+            }
+
+            input:hover,
+            input:focus-visible {
+              background-color: var(--hover-beige-color);
+            }
+          }
+        }
+
+        .interest {
+          margin-top: 2rem;
+          width: 100%;
+          display: flex;
+          flex-direction: column;
+
+          label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+          }
+
+          .thing {
+            width: 100%;
+            display: flex;
+            flex-flow: row nowrap;
+            justify-content: flex-start;
+            align-items: center;
+            margin-bottom: 0.75rem;
+
+            input {
+              width: 20px;
+              height: 20px;
+              margin-left: 0;
+              margin-right: 1rem;
+              cursor: pointer;
+              accent-color: white;
+            }
+          }
+        }
+
+        .message {
+          margin-top: 2rem;
+          width: 100%;
+          display: flex;
+          flex-direction: column;
+
+          label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+          }
+
+          textarea {
+            height: 10rem;
+            max-height: 10rem;
+            width: 100%;
+            max-width: 56rem;
+            border: 1px solid var(--beige-color);
+            border-radius: 5px;
+            background-color: transparent;
+            color: black;
+
+            transition: background-color 0.3s ease;
+          }
+
+          textarea:hover,
+          textarea:focus-visible {
+            background-color: var(--hover-beige-color);
+          }
+        }
+
+        .terms {
+          margin-top: 2rem;
+          width: 100%;
+
+          label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+          }
+        }
+
+        .button {
+          margin-top: 2rem;
+          align-self: center;
+          margin-bottom: 2rem;
+        }
+      }
+    }
+
+    .form:hover,
+    .form:focus-visible {
+      border: 3px solid var(--dark-blue-color);
+    }
+
+    @media screen and (max-width: 1600px) {
+      padding-inline: 3rem;
+    }
+  }
+}

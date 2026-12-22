@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Came on! Get in touch" />
+    <meta name="author" description="Alba" />
+    <title>Extreme Depths - Contact</title>
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="Resources/logo-dark.png"
+    />
+    <link rel="stylesheet" href="style/style.css" />
+    <link rel="stylesheet" href="style/contact-style.css" />
+  </head>
+  <body>
+    <!-- NAVIGATION -->
+    <header>
+      <div class="header__inner">
+        <img src="Resources/logo-light.png" alt="logo" />
+        <nav class="primary-nav" id="primary-navigation" aria-label="Primary">
+          <ul class="primary-nav__list">
+            <li><a href="index.html" class="nav-link">HOME</a></li>
+            <li><a href="sports.html" class="nav-link">SPORTS</a></li>
+            <li><a href="events.html" class="nav-link">EVENTS</a></li>
+            <li><a href="contact.html" class="nav-link">CONTACT</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- =============== CONTACT SECTION ======================= -->
+    <section class="contact">
+      <div class="contact-info">
+        <div class="contact-text">
+          <h3>LET’S GET IN TOUCH</h3>
+          <h1>Contact us</h1>
+          <p>
+            Whether you have questions about cave diving safety protocols, want
+            to learn more about freediving physiology, or wish to propose new
+            expedition stories, our team is ready to hear from you.
+          </p>
+        </div>
+        <div class="contact-details">
+          <!-- EMAIL -->
+          <div class="detail-item">
+            <div class="icon">
+              <img
+                src="Resources/svg/mail_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg"
+                alt="Email"
+              />
+            </div>
+            <div class="detail-info">
+              <p><strong>Email</strong></p>
+              <p>info@silentdepths-extremes.org</p>
+            </div>
+          </div>
+          <!-- PHONE -->
+          <div class="detail-item">
+            <div class="icon">
+              <img
+                src="Resources/svg/call_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg"
+                alt="Email"
+              />
+            </div>
+            <div class="detail-info">
+              <p><strong>Phone</strong></p>
+              <p>+34 123 456 123</p>
+            </div>
+          </div>
+          <!-- OFFICE -->
+          <div class="detail-item">
+            <div class="icon">
+              <img
+                src="Resources/svg/location_on_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24 (1).svg"
+                alt="Email"
+              />
+            </div>
+            <div class="detail-info">
+              <p><strong>Office</strong></p>
+              <p>Subterranean & Oceanic Media Center, Spain</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-img">
+        <img src="Resources/contact/contact.png" alt="" />
+      </div>
+    </section>
+
+    <!-- =============== FAQ SECTION ===================== -->
+    <section class="faq">
+      <div class="faq-text">
+        <h3>questions, answered</h3>
+        <h1>FAQS</h1>
+        <p>
+          We collaborate with certified cave explorers, freediving athletes,
+          instructors, and marine or karst researchers. To submit a cave survey
+          report or freediving event summary, please include location
+          coordinates, maximum depth records, environmental conditions, and
+          safety verification details.
+        </p>
+        <a href="contact.html#form" class="button button-contact">Contact</a>
+      </div>
+      <div class="faq__list">
+        <details class="faq-item" name:"faq">
+            <summary>How do beginners safely get started in Cave Diving?</summary>
+            <p>Beginners must first earn an open-water scuba certification, log extensive buoyancy experience, 
+            and complete dedicated Cavern and Full Cave training courses before ever entering an overhead 
+            environment.</p>
+        </details>
+        <details class="faq-item" name:"faq">
+            <summary>How do beginners safely get started in Deep Freediving?</summary>
+            <p>Newcomers should enroll in a certified Level 1 freediving course to learn proper breathing, 
+            relaxation, equalization, and the golden rule of freediving: never dive alone.</p>
+        </details>
+        <details class="faq-item" name:"faq">
+            <summary>Which sport requires more physical strength versus mental control?</summary>
+            <p>Both sports rely heavily on mental calm under pressure. Cave diving demands strong equipment 
+            management and problem-solving in dark, confined spaces, while deep freediving requires total 
+            muscular relaxation to conserve oxygen and equalize under extreme water pressure.</p>
+        </details>
+        <details class="faq-item" name:"faq">
+            <summary>Where are the top global destinations for these sports?</summary>
+            <p>For cave diving, top locations include the Yucatán Peninsula (Mexico), North Florida (USA), and 
+            northern Spain. For deep freediving, premier sites include Dean’s Blue Hole (Bahamas), Dahab 
+            (Egypt), and Kalamata (Greece).</p>
+        </details>
+        </div>
+    </section>
+
+    <!-- =============== FORM SECTION ===================== -->
+    <section class="contact-form" id="form">
+        <div class="form">
+            <div class="form-head">
+                <h1>Send Us a Message</h1>
+                <p>Let’s get in touch</p>
+            </div>
+            <div class="form-body">
+                <div class="names">
+                    <div class="item">
+                        <label for="name">First Name</label>
+                        <input type="text">
+                    </div>
+                    <div class="item">
+                        <label for="last-name">Last Name</label>
+                        <input type="text">
+                    </div>
+                    
+                </div>
+                <div class="names">
+                    <div class="item">
+                        <label for="email">Email</label>
+                        <input type="email">
+                    </div>
+                    <div class="item">
+                        <label for="phone">Phone Number</label>
+                        <input type="text">
+                    </div>
+                    
+                </div>
+                <div class="interest">
+                    <label for="sport">Sport of Interest</label>
+                    <div class="thing">
+                        <input type="radio" name="sport" value="cave-diving">
+                        <span>Cave Diving</span>
+                    </div>
+                    <div class="thing">
+                        <input type="radio" name="sport" value="deep-freediving">
+                        <span>Deep Freediving</span>
+                    </div>
+                    <div class="thing">
+                        <input type="radio" name="sport" value="general">
+                        <span>Both Sports / General Inquiry</span>
+                    </div>
+                </div>
+                <div class="message">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" placeholder="Type your message..."></textarea>
+                </div>
+                <div class="terms">
+                    <label class="terms">
+                        <input type="checkbox" name="terms" required>
+                        <span>I accept the <a href="#">Terms</a></span>
+                    </label>
+                </div>
+                <a href="contact.html#form" class="button button-contact">Submit</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-container">
+        <div class="footer-top">
+          <div class="footer-left">
+            <div class="logo-container">
+              <img src="Resources/logo-light.png" alt="Logo" />
+            </div>
+            <div class="footer-enterprise">
+              <h2>Cave Diving & Deep Freediving</h2>
+              <h3>THE DEEPER YOU GO, THE MORE YOU DISCOVER</h3>
+            </div>
+          </div>
+          <div class="footer-right">
+            <div class="col-navigation">
+              <h3>Explore</h3>
+              <ul>
+                <li><a href="sports.html#cave-diving">Cave Diving</a></li>
+                <li><a href="sports.html#free-diving">Freediving</a></li>
+                <li><a href="events.html#expedition-id">Expeditions</a></li>
+              </ul>
+            </div>
+            <div class="col-navigation">
+              <h3>Follow us</h3>
+              <ul>
+                <li><a href="contact.html">Instagram</a></li>
+                <li><a href="contact.html">Youtube</a></li>
+                <li><a href="contact.html">Facebook</a></li>
+              </ul>
+            </div>
+            <div class="col-navigation">
+              <h3>Discover</h3>
+              <ul>
+                <li><a href="sports.html#gallery-id">Gallery</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="contact.html">Contact</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 DEEP / UNKNOWN · ALL RIGHTS RESERVED</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
